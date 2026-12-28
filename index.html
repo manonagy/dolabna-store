@@ -188,9 +188,9 @@ const docUrl=()=>`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJEC
 async function loadState(){
  if(linked()){ try{ const r=await fetch(docUrl());
    if(r.ok){ const o=await r.json(); const j=o.fields&&o.fields.json&&o.fields.json.stringValue;
-     if(j){ state=JSON.parse(j); note("متصل بالاستور مباشرة: المنتجات اللي بتنزل من تطبيق التحكم بتظهر هنا، وطلبك بيوصله على طول."); return; } }
+     if(j){ state=JSON.parse(j);  return; } }
    if(r.status===404){ state={settings:{storeName:"Dolabna Store",shipping:50,onlinePayment:false,walletNumber:"",instapayAccount:"",payeeName:"",freeShippingOver:0,zones:defaultZones(),discountCodes:[]},products:[],orders:[]};
-     note("متصل بالاستور مباشرة، ولسه مفيش منتجات منشورة — ارجع بعد شوية."); return; }
+     note("لسه مفيش منتجات منشورة — ارجع بعد شوية."); return; }
    throw new Error(r.status);
  }catch(e){ note("مش قادر أوصل للاستور دلوقتي، جرّب تحديث الصفحة بعد شوية."); } }
  const j=localStorage.getItem(LS); state=j?JSON.parse(j):seed();
